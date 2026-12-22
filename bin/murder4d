@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+. init.sh
+DOG=$1
+ID=$(id4d $DOG) || exit 2
+aws ec2 terminate-instances --instance-ids $ID
+

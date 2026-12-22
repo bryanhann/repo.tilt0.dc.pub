@@ -2,38 +2,7 @@
 cloud-init status --wait
 curl -fs https://thedirtycove.s3.us-east-1.amazonaws.com/VAULT.zip -o ~/VAULT.zip
 unzip -P z665cove ~/VAULT.zip -d ~
-~/VAULT/install
+#~/VAULT/install
 . ~/VAULT/activate.sh
 git clone https://github.com/bryanhann/dog0
-exit
-dog0/install
-mkdir -p ~/.local/bin
-mkdir -p ~/bin
-
-fix-clear () {
-[ ! -e $1 ] && echo skipping $1 >&2 && return 1
-[   -e $1 ] && echo clearing $1 >&2
-cat $1 >/dev/null >>/dev/null || rm -rf $1
-touch $1
-sed -i '/cove-magic/d' $1
-}
-
-fix-profile () {
-fix-clear $1 || return 
-cat >> $1 <<__PROFILE__
-export PATH=~/.local/bin:\$PATH    # cove-magic
-exit () { echo try builtin exit; } # cove-magid
-source ~/COVE_VAULT/activate.sh    # cove-magic
-__PROFILE__
-}
-
-fix-rc () {
-fix-clear $1 || return 
-cat >> $1 <<__RC__
-source ~/COVE_VAULT/activate.sh    # cove-magic
-__RC__
-}
-
-fix-profile  ~/.profile
-fix-profile  ~/.bash_profile
-fix-rc       ~/.bashrc
+git clone https://github.com/bryanhann/tilt0.repo

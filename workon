@@ -8,7 +8,7 @@ url=https://thedirtycove.s3.us-east-1.amazonaws.com
 
 export PATH=$PWD/bin:$PATH
 export SCRIPTS=$PWD/scripts
-export PEMS=$VAULT/PEMS
+export PEMS=$PWD/VAULT/PEMS
 
 bash --rcfile $PWD/VAULT/activate.sh
 echo work done

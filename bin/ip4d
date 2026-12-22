@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 
-echo $(ip4id $(id4name $1))
+echo $(ip4id $(id4d $1))
 

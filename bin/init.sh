@@ -1,3 +1,5 @@
+#!/usr/bin/env bash
+
 _export () { export $1="$2" ; }
 
 _user () {

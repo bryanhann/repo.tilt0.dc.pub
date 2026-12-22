@@ -1,5 +1,5 @@
 . init.sh
 DOG=$1
 USER=$(_user $2)
-IP=$(ip4name $DOG) || exit 1
+IP=$(ip4d $DOG) || exit 1
 echo $USER@$IP
